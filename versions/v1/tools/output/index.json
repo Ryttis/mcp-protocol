@@ -8,7 +8,7 @@
       "type": "array",
       "description": "List of memory context blocks returned by semantic search.",
       "items": {
-        "$ref": "../../context/memory.json"
+        "$ref": "mcp://protocol/v1/context/memory"
       }
     },
     "core.memoryIngest": {

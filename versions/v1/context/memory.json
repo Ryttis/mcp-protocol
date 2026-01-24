@@ -1,25 +1,30 @@
 {
-  "type": "mcp.context.memory",
-  "version": "v1",
-  "description": "Semantic memory block retrieved from vector store for reasoning.",
-  "schema": {
-    "type": "object",
-    "required": ["id", "source", "score", "content"],
-    "properties": {
-      "id": { "type": "string" },
-      "source": { "type": "string" },
-      "score": {
-        "type": "number",
-        "description": "Similarity score between query and memory chunk."
-      },
-      "content": {
-        "type": "string",
-        "description": "Textual content of the memory chunk."
-      },
-      "metadata": {
-        "type": "object",
-        "description": "Optional structured metadata (file path, line range, tags, etc.)."
-      }
+  "$id": "mcp://protocol/v1/context/memory",
+  "type": "object",
+  "required": ["type", "version", "content"],
+  "properties": {
+    "type": {
+      "const": "mcp.context.memory"
+    },
+    "version": {
+      "const": "v1"
+    },
+    "id": {
+      "type": ["string", "null"]
+    },
+    "source": {
+      "type": ["string", "null"]
+    },
+    "score": {
+      "type": ["number", "null"]
+    },
+    "content": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
     }
-  }
+  },
+  "additionalProperties": false
 }
