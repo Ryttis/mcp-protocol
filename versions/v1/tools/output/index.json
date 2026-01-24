@@ -1,19 +1,30 @@
 {
-  "core.memoryQuery": {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "type": "array",
-    "items": {
-      "$ref": "../context/memory.json"
-    }
-  },
-  "core.memoryIngest": {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "type": "object",
-    "required": ["ok", "id"],
-    "properties": {
-      "ok": { "type": "boolean" },
-      "id": { "type": ["string", "null"] }
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MCP Tool Output Schemas (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "core.memoryQuery": {
+      "type": "array",
+      "description": "List of memory context blocks returned by semantic search.",
+      "items": {
+        "$ref": "../../context/memory.json"
+      }
     },
-    "additionalProperties": false
+    "core.memoryIngest": {
+      "type": "object",
+      "required": ["ok", "id"],
+      "additionalProperties": false,
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "Indicates whether ingestion was successful."
+        },
+        "id": {
+          "type": ["string", "null"],
+          "description": "Identifier of the ingested memory block."
+        }
+      }
+    }
   }
 }
