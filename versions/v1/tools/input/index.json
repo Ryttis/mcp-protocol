@@ -1,23 +1,43 @@
 {
-  "core.memoryQuery": {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "type": "object",
-    "required": ["query"],
-    "properties": {
-      "query": { "type": "string" },
-      "topK": { "type": "number" }
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MCP Tool Input Schemas (v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "core.memoryQuery": {
+      "type": "object",
+      "required": ["query"],
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "Natural language query for semantic memory search."
+        },
+        "topK": {
+          "type": "number",
+          "minimum": 1,
+          "description": "Maximum number of memory results to return."
+        }
+      }
     },
-    "additionalProperties": false
-  },
-  "core.memoryIngest": {
-    "$schema": "http://json-schema.org/draft-07/schema#",
-    "type": "object",
-    "required": ["text"],
-    "properties": {
-      "text": { "type": "string" },
-      "id": { "type": ["string", "null"] },
-      "metadata": { "type": "object" }
-    },
-    "additionalProperties": false
+    "core.memoryIngest": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Text content to be embedded and stored in MCP memory."
+        },
+        "id": {
+          "type": ["string", "null"],
+          "description": "Optional explicit identifier for the memory block."
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Arbitrary metadata associated with the memory block."
+        }
+      }
+    }
   }
 }
