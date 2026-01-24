@@ -1,0 +1,28 @@
+{
+  "type": "mcp.context.workspace",
+  "version": "v1",
+  "description": "Describes the active filesystem and project environment visible to the agent.",
+  "schema": {
+    "type": "object",
+    "required": ["root", "projects"],
+    "properties": {
+      "root": {
+        "type": "string",
+        "description": "Absolute path to workspace root."
+      },
+      "projects": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["name", "path"],
+          "properties": {
+            "name": { "type": "string" },
+            "path": { "type": "string" },
+            "language": { "type": "string" },
+            "framework": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "mcp-protocol",
+  "version": "1.0.0",
+  "description": "Constitutional contract and schema layer for MCP ecosystem",
+  "keywords": [
+    "mcp",
+    "protocol",
+    "schema",
+    "contracts"
+  ],
+  "license": "MIT",
+  "author": "Ryttis",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./versions/v1/*": "./versions/v1/*",
+    "./governance/*": "./governance/*"
+  },
+  "scripts": {
+    "test": "echo \"No tests yet - protocol schemas only\""
+  }
+}

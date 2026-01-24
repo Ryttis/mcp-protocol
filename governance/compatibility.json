@@ -1,0 +1,39 @@
+{
+  "governance": "MCP-Compatibility",
+  "version": "v1",
+  "definitions": {
+    "breakingChange": [
+      "Removing a published tool",
+      "Renaming a published tool",
+      "Changing tool params schema in a non-backward-compatible way",
+      "Changing tool result schema in a non-backward-compatible way",
+      "Changing meaning of an error code or error name",
+      "Changing context block schema incompatibly",
+      "Changing negotiation rules that invalidate previously valid handshakes"
+    ],
+    "additiveChange": [
+      "Adding a new tool",
+      "Adding optional fields to params schema",
+      "Adding optional fields to result schema",
+      "Adding new error codes",
+      "Adding new context block types",
+      "Adding new capability flags"
+    ],
+    "patchChange": [
+      "Clarifying descriptions without changing schema",
+      "Fixing typos",
+      "Tightening validation that does not reject previously valid payloads"
+    ]
+  },
+  "versioningPolicy": {
+    "major": "Required for breaking changes.",
+    "minor": "Used for additive changes.",
+    "patch": "Used for patch changes."
+  },
+  "negotiationPolicy": {
+    "selection": "Highest mutually supported protocol version must be chosen.",
+    "failure": "If no mutually supported version exists, session must be rejected.",
+    "toolIntersection": "Only tools in the negotiated intersection are callable.",
+    "contextIntersection": "Only context types in the negotiated intersection are exchangeable."
+  }
+}

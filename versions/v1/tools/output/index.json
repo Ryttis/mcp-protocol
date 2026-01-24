@@ -1,0 +1,19 @@
+{
+  "core.memoryQuery": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "array",
+    "items": {
+      "$ref": "../context/memory.json"
+    }
+  },
+  "core.memoryIngest": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": ["ok", "id"],
+    "properties": {
+      "ok": { "type": "boolean" },
+      "id": { "type": ["string", "null"] }
+    },
+    "additionalProperties": false
+  }
+}

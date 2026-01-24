@@ -1,0 +1,82 @@
+{
+  "protocol": "MCP-Tool-Contract",
+  "version": "v1",
+  "description": "Canonical schema for all tools exposed by MCP-Server.",
+  "tool": {
+    "type": "object",
+    "required": ["name", "version", "visibility", "description", "params", "result"],
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Unique tool identifier, e.g. core.projectStatus"
+      },
+      "version": {
+        "type": "string",
+        "description": "Semantic version of the tool contract."
+      },
+      "visibility": {
+        "type": "string",
+        "enum": ["public", "internal", "experimental"],
+        "description": "Controls whether the tool is callable by agents."
+      },
+      "description": {
+        "type": "string",
+        "description": "Human-readable purpose of the tool."
+      },
+      "params": {
+        "type": "object",
+        "description": "JSON Schema describing tool input parameters."
+      },
+      "result": {
+        "type": "object",
+        "description": "JSON Schema describing tool output."
+      },
+      "errors": {
+        "type": "array",
+        "items": {
+          "$ref": "#/errorRef"
+        },
+        "description": "List of possible tool-level errors."
+      },
+      "sideEffects": {
+        "type": "boolean",
+        "description": "Whether tool mutates server state or external systems."
+      },
+      "idempotent": {
+        "type": "boolean",
+        "description": "Whether repeated calls with same params are safe."
+      },
+      "timeoutMs": {
+        "type": "integer",
+        "description": "Expected execution timeout in milliseconds."
+      }
+    }
+  },
+  "toolRegistry": {
+    "type": "array",
+    "items": {
+      "$ref": "#/tool"
+    },
+    "description": "Complete frozen public tool surface for a given protocol version."
+  },
+  "errorRef": {
+    "type": "object",
+    "required": ["code", "name"],
+    "properties": {
+      "code": {
+        "type": "integer",
+        "description": "Stable error code, aligned with errors/errors.json."
+      },
+      "name": {
+        "type": "string",
+        "description": "Symbolic error name."
+      }
+    }
+  },
+  "semantics": {
+    "naming": "Tool names are globally unique and immutable once published.",
+    "versioning": "Breaking changes require a new major version.",
+    "visibility": "Only tools with visibility=public are callable by external agents.",
+    "registry": "The tool registry is the single source of truth for callable capabilities."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "protocol": "MCP-Error-Taxonomy",
+  "version": "v1",
+  "description": "Canonical error model and classification for all MCP components.",
+  "error": {
+    "type": "object",
+    "required": ["code", "name", "message", "category"],
+    "properties": {
+      "code": {
+        "type": "integer",
+        "description": "Stable numeric error code, never reused across versions."
+      },
+      "name": {
+        "type": "string",
+        "description": "Symbolic error identifier (e.g. TOOL_NOT_FOUND)."
+      },
+      "message": {
+        "type": "string",
+        "description": "Human-readable explanation."
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "protocol",
+          "tool",
+          "execution",
+          "validation",
+          "authorization",
+          "infrastructure",
+          "memory",
+          "agent"
+        ],
+        "description": "Logical error domain."
+      },
+      "data": {
+        "type": "object",
+        "description": "Optional structured diagnostic payload."
+      },
+      "retryable": {
+        "type": "boolean",
+        "description": "Whether the operation may be retried safely."
+      },
+      "severity": {
+        "type": "string",
+        "enum": ["info", "warning", "error", "fatal"],
+        "description": "Operational severity level."
+      }
+    }
+  },
+  "registry": {
+    "type": "array",
+    "items": {
+      "$ref": "#/error"
+    },
+    "description": "Complete list of all standardized MCP errors for this protocol version."
+  },
+  "semantics": {
+    "stability": "Error codes and names are immutable once published.",
+    "compatibility": "New errors may be added in minor versions; existing ones may not change meaning.",
+    "mapping": "All runtime exceptions must be mapped to a protocol error before crossing service boundaries.",
+    "transport": "Errors are transported inside JSON-RPC error objects using this schema."
+  }
+}

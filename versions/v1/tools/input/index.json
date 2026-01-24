@@ -1,0 +1,23 @@
+{
+  "core.memoryQuery": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": ["query"],
+    "properties": {
+      "query": { "type": "string" },
+      "topK": { "type": "number" }
+    },
+    "additionalProperties": false
+  },
+  "core.memoryIngest": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": ["text"],
+    "properties": {
+      "text": { "type": "string" },
+      "id": { "type": ["string", "null"] },
+      "metadata": { "type": "object" }
+    },
+    "additionalProperties": false
+  }
+}

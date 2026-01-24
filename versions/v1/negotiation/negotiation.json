@@ -1,0 +1,38 @@
+{
+  "protocol": "MCP-Negotiation",
+  "version": "v1",
+  "description": "Rules and data structures for protocol and capability negotiation between MCP components.",
+  "handshake": {
+    "type": "object",
+    "required": ["client", "server", "agreedProtocolVersion"],
+    "properties": {
+      "client": {
+        "$ref": "../capabilities/capabilities.json#/component"
+      },
+      "server": {
+        "$ref": "../capabilities/capabilities.json#/component"
+      },
+      "agreedProtocolVersion": {
+        "type": "string",
+        "description": "Protocol version selected for this session."
+      },
+      "agreedTools": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Intersection of supported tool identifiers."
+      },
+      "agreedContextTypes": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "Intersection of supported context block types."
+      }
+    }
+  },
+  "semantics": {
+    "selection": "Highest mutually supported protocol version must be selected.",
+    "downgrade": "If no common version exists, connection must be rejected.",
+    "toolFiltering": "Only tools present in agreedTools may be invoked.",
+    "contextValidation": "Only context types present in agreedContextTypes may be exchanged.",
+    "future": "Negotiation may be delegated to mcp-protocol service when available."
+  }
+}

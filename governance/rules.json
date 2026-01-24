@@ -1,0 +1,36 @@
+{
+  "governance": "MCP-Governance-Rules",
+  "version": "v1",
+  "principles": [
+    "Protocol is the single source of truth for contracts and meanings.",
+    "Execution code may change, but contracts may not change silently.",
+    "Validation precedes execution whenever possible.",
+    "All cross-service payloads must conform to schemas in versions/v1."
+  ],
+  "toolLaw": {
+    "publicSurface": "Only tools declared in the tool registry are callable.",
+    "visibility": {
+      "public": "Callable by external agents.",
+      "internal": "Not callable externally; may be used only by server internals.",
+      "experimental": "Callable only when explicitly enabled."
+    },
+    "immutability": [
+      "Tool name is immutable once published.",
+      "Tool meaning must not change without a major version bump."
+    ]
+  },
+  "contextLaw": {
+    "typeSystem": "Context blocks must declare type and version.",
+    "validation": "Context blocks exchanged between components must match schema.",
+    "unknownTypes": "Unknown context types must be ignored or rejected depending on negotiation rules."
+  },
+  "rpcLaw": {
+    "format": "All cross-component calls must conform to JSON-RPC 2.0 envelope.",
+    "errorTransport": "All failures crossing boundaries must be represented as protocol errors."
+  },
+  "enforcementMode": {
+    "phaseA_mirror": "Protocol exists as spec; no runtime enforcement required.",
+    "phaseB_authority": "Server and bridge must validate payloads and reject invalid contracts.",
+    "phaseC_service": "Protocol becomes a running service performing validation and negotiation."
+  }
+}
