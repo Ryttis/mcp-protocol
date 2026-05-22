@@ -1,0 +1,40 @@
+name: Deploy mcp-protocol
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: |
+            echo "SSH connected"
+
+            mkdir -p /var/www
+            cd /var/www
+
+            if [ ! -d mcp-protocol/.git ]; then
+              git clone https://github.com/Ryttis/mcp-protocol.git mcp-protocol
+            else
+              cd /var/www/mcp-protocol
+              git pull origin main
+            fi
+
+            cd /var/www/mcp-protocol
+            npm install
+
+            cd /var/www/mcp-server
+            npm install ../mcp-protocol
+
+            pm2 restart mcp-server || true
+            pm2 save
