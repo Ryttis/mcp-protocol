@@ -1,28 +1,38 @@
 {
-  "type": "mcp.context.workspace",
-  "version": "v1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/context/workspace",
+  "title": "MCP Context Workspace (v1)",
   "description": "Describes the active filesystem and project environment visible to the agent.",
-  "schema": {
-    "type": "object",
-    "required": ["root", "projects"],
-    "properties": {
-      "root": {
-        "type": "string",
-        "description": "Absolute path to workspace root."
+  "type": "object",
+  "required": ["type", "version", "root", "projects"],
+  "properties": {
+    "type": {
+      "const": "mcp.context.workspace",
+      "description": "Discriminator identifying this as a workspace context block."
+    },
+    "version": {
+      "const": "v1",
+      "description": "Protocol schema version for this context block type."
+    },
+    "root": {
+      "type": "string",
+      "description": "Absolute path to workspace root."
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "path"],
+        "properties": {
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "language": { "type": "string" },
+          "framework": { "type": "string" }
+        },
+        "additionalProperties": true
       },
-      "projects": {
-        "type": "array",
-        "items": {
-          "type": "object",
-          "required": ["name", "path"],
-          "properties": {
-            "name": { "type": "string" },
-            "path": { "type": "string" },
-            "language": { "type": "string" },
-            "framework": { "type": "string" }
-          }
-        }
-      }
+      "description": "Projects visible in this workspace."
     }
-  }
+  },
+  "additionalProperties": true
 }

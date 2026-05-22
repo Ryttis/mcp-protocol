@@ -1,63 +1,151 @@
 {
-  "protocol": "MCP-Error-Taxonomy",
-  "version": "v1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/errors",
+  "title": "MCP Error Taxonomy (v1)",
   "description": "Canonical error model and classification for all MCP components.",
-  "error": {
-    "type": "object",
-    "required": ["code", "name", "message", "category"],
-    "properties": {
-      "code": {
-        "type": "integer",
-        "description": "Stable numeric error code, never reused across versions."
+  "$defs": {
+    "errorCode": {
+      "type": "string",
+      "description": "Stable string error code. See registry for known values."
+    },
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable string error code."
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional symbolic name of the error class."
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable explanation."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "protocol",
+            "tool",
+            "execution",
+            "validation",
+            "authorization",
+            "infrastructure",
+            "memory",
+            "agent"
+          ],
+          "description": "Logical error domain."
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Optional structured diagnostic payload."
+        },
+        "retryable": {
+          "type": "boolean",
+          "description": "Whether the operation may be retried safely."
+        },
+        "severity": {
+          "type": "string",
+          "enum": ["info", "warning", "error", "fatal"],
+          "description": "Operational severity level."
+        }
       },
-      "name": {
-        "type": "string",
-        "description": "Symbolic error identifier (e.g. TOOL_NOT_FOUND)."
-      },
-      "message": {
-        "type": "string",
-        "description": "Human-readable explanation."
-      },
-      "category": {
-        "type": "string",
-        "enum": [
-          "protocol",
-          "tool",
-          "execution",
-          "validation",
-          "authorization",
-          "infrastructure",
-          "memory",
-          "agent"
-        ],
-        "description": "Logical error domain."
-      },
-      "data": {
-        "type": "object",
-        "description": "Optional structured diagnostic payload."
-      },
-      "retryable": {
-        "type": "boolean",
-        "description": "Whether the operation may be retried safely."
-      },
-      "severity": {
-        "type": "string",
-        "enum": ["info", "warning", "error", "fatal"],
-        "description": "Operational severity level."
-      }
+      "additionalProperties": true
     }
   },
-  "registry": {
-    "type": "array",
-    "items": {
-      "$ref": "#/error"
+  "registry": [
+    {
+      "code": "UNAUTHORIZED",
+      "category": "authorization",
+      "retryable": false,
+      "severity": "error",
+      "description": "Request does not carry a valid authentication token."
     },
-    "description": "Complete list of all standardized MCP errors for this protocol version."
-  },
+    {
+      "code": "UNKNOWN_METHOD",
+      "category": "protocol",
+      "retryable": false,
+      "severity": "error",
+      "description": "The requested tool or method is not registered on the server."
+    },
+    {
+      "code": "INTERNAL_ERROR",
+      "category": "infrastructure",
+      "retryable": true,
+      "severity": "fatal",
+      "description": "Unhandled server-side exception."
+    },
+    {
+      "code": "TIMEOUT",
+      "category": "execution",
+      "retryable": true,
+      "severity": "error",
+      "description": "Tool or transport operation exceeded the allowed execution time."
+    },
+    {
+      "code": "INVALID_RPC",
+      "category": "protocol",
+      "retryable": false,
+      "severity": "error",
+      "description": "Incoming message does not conform to the JSON-RPC 2.0 envelope."
+    },
+    {
+      "code": "INVALID_PARAMS",
+      "category": "validation",
+      "retryable": false,
+      "severity": "error",
+      "description": "Tool input parameters failed schema validation."
+    },
+    {
+      "code": "VALIDATION_ERROR",
+      "category": "validation",
+      "retryable": false,
+      "severity": "error",
+      "description": "Payload failed protocol schema validation at a component boundary."
+    },
+    {
+      "code": "TRANSPORT_ERROR",
+      "category": "infrastructure",
+      "retryable": true,
+      "severity": "error",
+      "description": "WebSocket or network transport failure."
+    },
+    {
+      "code": "TRANSPORT_CLOSED",
+      "category": "infrastructure",
+      "retryable": true,
+      "severity": "error",
+      "description": "Connection was closed before a response was received."
+    },
+    {
+      "code": "KERNEL_ERROR",
+      "category": "tool",
+      "retryable": false,
+      "severity": "error",
+      "description": "Tool execution failed at the kernel level; wraps low-level ToolError."
+    },
+    {
+      "code": "TOOL_ERROR",
+      "category": "tool",
+      "retryable": false,
+      "severity": "error",
+      "description": "Tool returned a well-typed application-level error."
+    },
+    {
+      "code": "MEMORY_ERROR",
+      "category": "memory",
+      "retryable": true,
+      "severity": "error",
+      "description": "Memory engine (vector store) operation failed."
+    }
+  ],
   "semantics": {
-    "stability": "Error codes and names are immutable once published.",
-    "compatibility": "New errors may be added in minor versions; existing ones may not change meaning.",
+    "stability": "Error codes are immutable once published.",
+    "compatibility": "New codes may be added in minor versions; existing ones may not change meaning.",
     "mapping": "All runtime exceptions must be mapped to a protocol error before crossing service boundaries.",
-    "transport": "Errors are transported inside JSON-RPC error objects using this schema."
+    "transport": "Errors are transported inside JSON-RPC error objects using the error $def in this schema."
   }
 }

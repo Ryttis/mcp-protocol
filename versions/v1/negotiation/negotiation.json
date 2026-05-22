@@ -1,31 +1,63 @@
 {
-  "protocol": "MCP-Negotiation",
-  "version": "v1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/negotiation",
+  "title": "MCP Capability Negotiation (v1)",
   "description": "Rules and data structures for protocol and capability negotiation between MCP components.",
-  "handshake": {
-    "type": "object",
-    "required": ["client", "server", "agreedProtocolVersion"],
-    "properties": {
-      "client": {
-        "$ref": "../capabilities/capabilities.json#/component"
+  "$defs": {
+    "component": {
+      "type": "object",
+      "required": ["name", "role", "protocolVersions", "tools", "contextTypes"],
+      "properties": {
+        "name": { "type": "string" },
+        "role": {
+          "type": "string",
+          "enum": ["server", "bridge", "memory", "ui", "protocol"]
+        },
+        "protocolVersions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contextTypes": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": true
+        }
       },
-      "server": {
-        "$ref": "../capabilities/capabilities.json#/component"
+      "additionalProperties": true
+    },
+    "handshake": {
+      "type": "object",
+      "required": ["client", "server", "agreedProtocolVersion"],
+      "properties": {
+        "client": {
+          "$ref": "#/$defs/component"
+        },
+        "server": {
+          "$ref": "#/$defs/component"
+        },
+        "agreedProtocolVersion": {
+          "type": "string",
+          "description": "Protocol version selected for this session."
+        },
+        "agreedTools": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Intersection of supported tool identifiers."
+        },
+        "agreedContextTypes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Intersection of supported context block types."
+        }
       },
-      "agreedProtocolVersion": {
-        "type": "string",
-        "description": "Protocol version selected for this session."
-      },
-      "agreedTools": {
-        "type": "array",
-        "items": { "type": "string" },
-        "description": "Intersection of supported tool identifiers."
-      },
-      "agreedContextTypes": {
-        "type": "array",
-        "items": { "type": "string" },
-        "description": "Intersection of supported context block types."
-      }
+      "additionalProperties": true
     }
   },
   "semantics": {

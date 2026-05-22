@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/recipes/pipeline",
+  "title": "MCP Recipe Pipeline (v1)",
+  "description": "Schema for a named multi-step agent recipe. Matches the YAML recipe format used by mcp-bridge.",
+  "type": "object",
+  "required": ["steps"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Unique recipe identifier."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable explanation of what the recipe does."
+    },
+    "version": {
+      "type": "string",
+      "description": "Semantic version of this recipe."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered list of steps to execute.",
+      "items": {
+        "$ref": "#/$defs/step"
+      }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Optional step identifier for referencing outputs."
+        },
+        "type": {
+          "type": "string",
+          "description": "Step type identifier (e.g. scan-project, analyzeStructure, writeFiles)."
+        },
+        "with": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Named input bindings for this step."
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Explicit parameter overrides for this step."
+        },
+        "optional": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, failure does not abort the pipeline."
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Step-level timeout in milliseconds."
+        },
+        "continueOnError": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, pipeline continues even if this step fails."
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

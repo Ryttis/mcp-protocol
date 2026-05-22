@@ -13,3 +13,6 @@ yarn-error.log*
 # Runtime / temp
 tmp/
 dist/
+
+# Scratch / data dumps
+dump.txt

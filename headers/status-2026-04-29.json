@@ -1,0 +1,303 @@
+{
+  "project": "mcp-protocol",
+  "timestamp": "2026-04-29",
+  "repo_path": "/Users/Ryttis/mcp-protocol",
+  "branch": "main",
+  "status": "Phase B-lite complete. Package is self-contained, tested, and ready to be imported by sibling repos. No sibling repo has integrated it yet.",
+  "development_aim": "Shared protocol and validation package for mcp-server, mcp-bridge, and mcp-memory.",
+  "executive_summary": "mcp-protocol has been upgraded from a specification-only mirror to a fully working Phase B-lite package. All JSON schemas are valid draft-07, AJV-compatible, and use standard $defs conventions. Error codes are string-typed with a 12-entry named registry. Recipe schemas (pipeline and step) are implemented. Ten tool input/output schemas are defined covering the most integration-critical tools. A validator module (src/validator.js) backed by AJV exports nine functions from index.js. The test suite runs 55 tests across 11 suites with zero failures. The package imports cleanly via ESM. None of the three sibling repos have yet added mcp-protocol as a dependency on their main branches. Integration is ready to begin.",
+  "phase_b_lite_status": {
+    "ready": true,
+    "summary": "All Phase B-lite targets are confirmed complete by file inspection and live test run (55/55 pass, 0 fail).",
+    "completed_targets": [
+      "error.code type is string — confirmed in versions/v1/errors/errors.json $defs.error.properties.code",
+      "12-entry error code registry published — UNAUTHORIZED, UNKNOWN_METHOD, INTERNAL_ERROR, TIMEOUT, INVALID_RPC, INVALID_PARAMS, VALIDATION_ERROR, TRANSPORT_ERROR, TRANSPORT_CLOSED, KERNEL_ERROR, TOOL_ERROR, MEMORY_ERROR",
+      "All $ref values use standard JSON Schema $defs — no mcp:// URIs remain in active validation paths",
+      "Recipe schemas are non-empty — pipeline.json (74 lines) and step.json (44 lines) with required 'steps' and 'type' fields",
+      "Minimum tool schemas exist — 10 tools covered in input/index.json and output/index.json",
+      "Validator API exists — src/validator.js exports 9 functions; all re-exported from index.js",
+      "AJV dependency present — ajv@^8.17.1 and ajv-formats@^3.0.1 in package.json dependencies, installed in node_modules",
+      "npm test passes — 55 tests, 11 suites, 0 failures (confirmed by live run)",
+      "Import smoke test passes — 12 named exports visible: PROTOCOL_VERSION, default, getToolInputSchema, getToolOutputSchema, loadSchema, paths, validateContextBlock, validateJsonRpcMessage, validateRecipe, validateToolInput, validateToolOutput, validateWithSchema",
+      "README explains Phase B-lite usage — installation, usage examples, tool table, validator API reference",
+      "dump.txt added to .gitignore"
+    ],
+    "incomplete_targets": [
+      "changelog.md is 0 bytes — no version history recorded",
+      "future/protocol-service.md is 0 bytes — Phase C planning not started",
+      "No sibling repo has been wired yet — integration work still pending"
+    ]
+  },
+  "implemented_features": [
+    "JSON Schema draft-07 compliant schemas for all 12 protocol areas (rpc, errors, tools/core, tools/input, tools/output, context/memory, context/snapshot, context/workspace, recipes/pipeline, recipes/step, capabilities, negotiation)",
+    "String error codes — all 12 codes in versions/v1/errors/errors.json registry",
+    "JSON-RPC 2.0 message schema — anyOf covering request, response, notification, and batch; enforces jsonrpc:'2.0' const, uses $defs for all shapes",
+    "Tool input schemas for 10 tools — core.memoryQuery (strict), core.memoryIngest (strict), core.readFile, core.writeFile, core.listDir, core.analyzeFile, core.llmComplete, core.ping, core.getTime, core.runCommand",
+    "Tool output schemas for 10 tools — same set as inputs",
+    "Context block schemas — mcp.context.memory (additionalProperties:false, strict), mcp.context.snapshot (memory field optional), mcp.context.workspace",
+    "Recipe pipeline schema — requires steps array with minItems:1, inline step $def with required 'type', optional id/with/params/optional/timeoutMs/continueOnError",
+    "Recipe step schema — standalone document, same fields as inline step $def",
+    "AJV-backed validator module — lazy compilation, per-tool caching, returns {ok, errors[{path, message, params}]}",
+    "9 exported validator functions from package entry point",
+    "Filesystem path map (paths.v1.*) for all schema files",
+    "PROTOCOL_VERSION = 'v1' constant export",
+    "55 automated tests across 11 suites — schema parse, structure, error registry, naming convention, all validator pass/fail cases"
+  ],
+  "working_parts": [
+    "npm test: 55/55 pass — evidence: live run output showing all ✔ marks",
+    "node -e \"import('./index.js').then(...)\" — all 12 exports confirmed",
+    "All 14 JSON files under versions/ and governance/ parse with python3 json.load — 14/14 OK",
+    "validateToolInput('core.memoryQuery', {query:'x'}) → ok:true",
+    "validateToolInput('core.memoryQuery', {topK:5}) → ok:false (missing required 'query')",
+    "validateToolInput('core.memoryQuery', {query:'x', extra:true}) → ok:false (additionalProperties:false enforced)",
+    "validateToolOutput('core.llmComplete', {text:'hi'}) → ok:true",
+    "validateJsonRpcMessage({jsonrpc:'2.0', method:'core.ping', id:1, params:{}}) → ok:true",
+    "validateJsonRpcMessage({jsonrpc:'1.0', method:'core.ping', id:1}) → ok:false",
+    "validateJsonRpcMessage({jsonrpc:'2.0', method:'core.snapshot'}) → ok:true (notification, no id)",
+    "validateRecipe({name:'scan', steps:[{type:'scan-project'}]}) → ok:true",
+    "validateRecipe({steps:[]}) → ok:false (minItems:1)",
+    "validateContextBlock({type:'mcp.context.memory', version:'v1', content:'x'}) → ok:true",
+    "validateContextBlock({type:'mcp.context.unknown', ...}) → ok:false (unknown type)",
+    "getToolInputSchema('core.memoryQuery') → schema object",
+    "getToolInputSchema('core.ghost') → null"
+  ],
+  "covered_contracts": {
+    "tool_input_schemas": [
+      "core.memoryQuery — {query:string (required), topK?:integer} — additionalProperties:false",
+      "core.memoryIngest — {text:string (required), id?:string|null, metadata?:object} — additionalProperties:false",
+      "core.readFile — {path:string (required)} — additionalProperties:true",
+      "core.writeFile — {path:string (required), content:string (required)} — additionalProperties:true",
+      "core.listDir — {path:string (required)} — additionalProperties:true",
+      "core.analyzeFile — {path:string (required), task?:string, prompt?:string} — additionalProperties:true",
+      "core.llmComplete — {prompt:string (required), systemPrompt?:string, model?:string, response_format?:any} — additionalProperties:true",
+      "core.ping — {} — additionalProperties:true",
+      "core.getTime — {} — additionalProperties:true",
+      "core.runCommand — {command:string (required), args?:string[], cwd?:string} — additionalProperties:true"
+    ],
+    "tool_output_schemas": [
+      "core.memoryQuery — {results:array (required)} — additionalProperties:true",
+      "core.memoryIngest — {ok:boolean (required), id?:string|null} — additionalProperties:true",
+      "core.readFile — {content:string (required)} — additionalProperties:true",
+      "core.writeFile — {ok:boolean (required)} — additionalProperties:true",
+      "core.listDir — {entries:array (required)} — additionalProperties:true",
+      "core.analyzeFile — {text?:string, analysis?:string, result?:any} — no required fields",
+      "core.llmComplete — {text:string (required)} — additionalProperties:true",
+      "core.ping — {ok?:boolean, pong?:boolean, message?:string} — no required fields",
+      "core.getTime — {now?:string, timestamp?:string, time?:string} — no required fields",
+      "core.runCommand — {stdout?:string, stderr?:string, code?:integer, ok?:boolean} — no required fields"
+    ],
+    "context_schemas": [
+      "mcp.context.memory — required: type, version, content; optional: id, source, score, metadata; additionalProperties:false",
+      "mcp.context.snapshot — required: type, version, timestamp (date-time), tools (array), state (object); memory field optional; additionalProperties:true",
+      "mcp.context.workspace — required: type, version, root, projects (array); additionalProperties:true"
+    ],
+    "recipe_schemas": [
+      "pipeline.json — required: steps (array, minItems:1); optional: name, description, version; inline step $def requires 'type'; additionalProperties:true",
+      "step.json — required: type; optional: id, with, params, optional (bool), timeoutMs (int), continueOnError (bool); additionalProperties:true"
+    ],
+    "rpc_schemas": [
+      "request — required: jsonrpc='2.0', method, id; optional: params; additionalProperties:false",
+      "response — required: jsonrpc='2.0', id; oneOf result|error; additionalProperties:false",
+      "notification — required: jsonrpc='2.0', method; not required: id; additionalProperties:false",
+      "batch — array of request|notification, minItems:1"
+    ],
+    "error_schemas": [
+      "error $def — required: code (string), message (string); optional: name, category (enum 8 values), data (object), retryable (boolean), severity (enum 4 values); additionalProperties:true",
+      "registry — 12 named codes: UNAUTHORIZED, UNKNOWN_METHOD, INTERNAL_ERROR, TIMEOUT, INVALID_RPC, INVALID_PARAMS, VALIDATION_ERROR, TRANSPORT_ERROR, TRANSPORT_CLOSED, KERNEL_ERROR, TOOL_ERROR, MEMORY_ERROR"
+    ]
+  },
+  "validator_api": {
+    "exports": [
+      "validateToolInput(toolName, payload) → {ok, errors} — validates payload against input schema for the named tool; returns ok:false with message 'Unknown tool: X' if toolName not in schema",
+      "validateToolOutput(toolName, payload) → {ok, errors} — validates payload against output schema for the named tool",
+      "validateJsonRpcMessage(payload) → {ok, errors} — validates any JSON-RPC 2.0 message (request, response, notification, or batch)",
+      "validateContextBlock(payload) → {ok, errors} — dispatches by payload.type to correct context schema; fails with 'Unknown context type: X' for unknown types",
+      "validateRecipe(payload) → {ok, errors} — validates a recipe pipeline object (steps required, each step requires type)",
+      "validateWithSchema(schema, payload) → {ok, errors} — compiles an arbitrary JSON Schema and validates payload; catches compile errors",
+      "getToolInputSchema(toolName) → schema | null — returns raw JSON Schema object for named tool or null if unknown",
+      "getToolOutputSchema(toolName) → schema | null — returns raw JSON Schema object for named tool or null if unknown",
+      "loadSchema(keyOrPath) → Promise<schema | null> — loads by string key (e.g. 'rpc', 'tools/input') or filesystem path; returns null if not found",
+      "PROTOCOL_VERSION — string constant 'v1'",
+      "paths — object with paths.v1.{rpc, tools, toolInput, toolOutput, context, errors, capabilities, negotiation, recipes, governance}"
+    ],
+    "behavior": "Validators are AJV-backed. Compilation is lazy (first call) and cached per tool or context type. All functions return {ok:boolean, errors:Array<{path:string, message:string, params:object}>}. Validators never throw. Unknown tool names return ok:false immediately without AJV. AJV is initialized with strict:false and allErrors:true so all validation errors are reported, not just the first.",
+    "known_limits": [
+      "loadSchema() is async but the underlying readFileSync is synchronous — the async wrapper adds no real I/O benefit",
+      "validateWithSchema() compiles a fresh AJV instance each call — no caching for ad-hoc schemas",
+      "context block validation only handles three known types; any future context type must be added to the switch in validator.js",
+      "No validateHandshake() or validateCapabilities() function — negotiation and capabilities schemas are loaded but not exposed as individual validators",
+      "No getErrorDef(code) helper for looking up error metadata from the registry"
+    ]
+  },
+  "test_state": {
+    "tests_run": [
+      "node --test — runs test/schemas.test.js and test/validator.test.js via auto-discovery"
+    ],
+    "results": "55 tests, 11 suites, 55 pass, 0 fail, 0 skip — confirmed by live run on 2026-04-29",
+    "failures": [],
+    "gaps": [
+      "No test for mcp.context.snapshot or mcp.context.workspace validation",
+      "No test for validateJsonRpcMessage with a valid response shape",
+      "No test for validateJsonRpcMessage with a batch",
+      "No test for loadSchema() by key",
+      "No test for validateWithSchema() with an invalid schema that causes a compile error",
+      "No test for validateContextBlock with a snapshot block containing a memory field",
+      "No integration test against a live mcp-server process"
+    ]
+  },
+  "integration_readiness": {
+    "as_local_dependency": "Ready. Install with: npm install and add to sibling package.json: '\"mcp-protocol\": \"file:../mcp-protocol\"'. The package is ESM, has no build step, and all dependencies (ajv, ajv-formats) are in its own node_modules. Sibling repos import directly from the entry point: import { validateToolInput } from 'mcp-protocol'.",
+    "mcp_server": {
+      "ready": true,
+      "how_to_use": [
+        "Add to package.json dependencies: '\"mcp-protocol\": \"file:../mcp-protocol\"'",
+        "Run npm install in /Users/Ryttis/mcp-server",
+        "In src/server/rpc.js, import validateToolInput from 'mcp-protocol'",
+        "Call validateToolInput(method, params) before tool dispatch in processRpcMessage(); return INVALID_PARAMS error if result.ok is false",
+        "Wire core.memoryQuery and core.memoryIngest from the feature/mcp-protocol-integration branch's memoryAdapter.js — these are the only tools in the protocol not yet in the main TOOL_REGISTRY",
+        "Update memoryAdapter.js to wrap memory query results as { results: rawArray } to match protocol output schema"
+      ],
+      "required_next_steps": [
+        "Add mcp-protocol as local file dependency in mcp-server/package.json",
+        "Import validateToolInput at the top of src/server/rpc.js",
+        "Add pre-dispatch validation block in processRpcMessage() — if validateToolInput fails, send INVALID_PARAMS error and return",
+        "Merge or cherry-pick memoryAdapter.js from feature/mcp-protocol-integration branch",
+        "Update memoryAdapter.js memoryQuery return to wrap array: return { results: results.map(...) }",
+        "Add core.memoryQuery and core.memoryIngest to tools/index.js TOOL_REGISTRY with handlers from memoryAdapter.js"
+      ],
+      "risks": [
+        "core.memoryQuery output: protocol expects { results: array }, runtime returns plain array — any validateToolOutput call will fail until memoryAdapter wraps the response",
+        "15 of 25 registered tools have no protocol input schema — validateToolInput will return ok:false for core.debugState, core.projectStatus, core.snapshotServer, core.snapshotTool, core.getLastScan, core.setLastContext, core.cache, core.readProjectFile, core.dbQuery, core.checkBilling, core.logParse, core.logSummarize, core.analyzeGcode, etno.*, factura.*; if validation is applied globally, all these calls will fail until schemas are added",
+        "Recommended approach: apply validateToolInput only for tools in the protocol schema; skip validation for unknown tools until schema coverage is extended"
+      ]
+    },
+    "mcp_bridge": {
+      "ready": true,
+      "how_to_use": [
+        "Add to package.json dependencies: '\"mcp-protocol\": \"file:../mcp-protocol\"'",
+        "Run npm install in /Users/Ryttis/mcp-bridge",
+        "Import validateRecipe from 'mcp-protocol'",
+        "In src/agent/recipes/loader.js, replace the call to the local validateRecipe with the protocol's validateRecipe; adapt call site to use result.ok and result.errors instead of catching thrown errors",
+        "Import validateContextBlock from 'mcp-protocol' for validating context blocks received from mcp-server"
+      ],
+      "required_next_steps": [
+        "Add mcp-protocol as local file dependency in mcp-bridge/package.json",
+        "Update src/agent/recipes/loader.js to use protocol validateRecipe — note: current local validator throws on failure; protocol validator returns {ok, errors}, so call site must be updated to check result.ok instead of using try/catch",
+        "Optionally import validateContextBlock to validate context blocks before passing to LLM or step handlers"
+      ],
+      "risks": [
+        "API incompatibility: the local validateRecipe in src/agent/recipes/validator.js throws errors on failure; the protocol validateRecipe returns {ok, errors} and never throws — every call site using try/catch must be updated to use result.ok pattern",
+        "YAML recipe files use fields like 'root', 'exclude', 'target', 'filename', 'source' at the step level that are not in the protocol step schema; these are allowed by additionalProperties:true so validation will pass, but schema documentation is incomplete"
+      ]
+    },
+    "mcp_memory": {
+      "ready": true,
+      "how_to_use": [
+        "Add to package.json dependencies: '\"mcp-protocol\": \"file:../mcp-protocol\"'",
+        "Run npm install in /Users/Ryttis/mcp-memory",
+        "Import validateContextBlock from 'mcp-protocol'",
+        "In src/memory/protocolContext.js, add a validateContextBlock call after each toProtocol* function to confirm the constructed block conforms to the schema before returning"
+      ],
+      "required_next_steps": [
+        "Add mcp-protocol as local file dependency in mcp-memory/package.json",
+        "Add validation checks in src/memory/protocolContext.js after toProtocolMemoryChunk, toProtocolSnapshot, and toProtocolWorkspace — log or throw if validation fails",
+        "Verify toProtocolMemoryChunk output passes validateContextBlock — all produced fields (type, version, id, source, score, content, metadata) are in the protocol schema with additionalProperties:false, so this is expected to pass",
+        "Verify toProtocolSnapshot output passes validateContextBlock — the 'memory' field is now optional in the protocol schema, so the current output without it will pass"
+      ],
+      "risks": [
+        "toProtocolMemoryChunk sets source to rawChunk.source || rawChunk.file || 'unknown'; the protocol schema allows source as string|null; if source becomes undefined instead of null, additionalProperties:false will not affect it since source is a declared property, but type ['string', 'null'] means undefined is actually not valid — however, source is not required so undefined means the field is absent, which is fine",
+        "toProtocolSnapshot does not include the 'memory' field; the protocol snapshot schema makes memory optional, so this passes — but if the protocol is later tightened to require memory, this will break",
+        "mcp-memory has no package.json dependencies listed at all (empty object); adding mcp-protocol as file: dependency is the first package dependency this repo will have"
+      ]
+    }
+  },
+  "remaining_gaps": [
+    "18 of 25 mcp-server TOOL_REGISTRY tools have no protocol input/output schema — missing: core.debugState, core.projectStatus, core.snapshotServer, core.snapshotTool, core.getLastScan, core.setLastContext, core.cache, core.readProjectFile, core.dbQuery, core.checkBilling, core.logParse, core.logSummarize, core.analyzeGcode, etno.listDir, etno.readFile, etno.summarizeFile, etno.parseMaterial, factura.readFile",
+    "core.memoryQuery and core.memoryIngest exist in protocol schemas but are absent from mcp-server TOOL_REGISTRY on main branch — they only appear on the unmerged feature/mcp-protocol-integration branch",
+    "changelog.md is 0 bytes — no immutable record of what was frozen in v1",
+    "future/protocol-service.md is 0 bytes — Phase C design not documented",
+    "No validateHandshake() or validateCapabilities() functions — capability schemas are loaded but not exposed as validators",
+    "No getErrorDef(code) helper for registry lookup",
+    "loadSchema() is async but relies on synchronous readFileSync — misleading API signature",
+    ".idea/workspace.xml is tracked by git despite .gitignore listing .idea/ — requires git rm --cached",
+    "No test coverage for validateContextBlock with snapshot or workspace types",
+    "No test coverage for batch RPC message validation"
+  ],
+  "known_risks": [
+    {
+      "id": "memoryquery-output-wrapper",
+      "severity": "high",
+      "description": "Protocol output schema for core.memoryQuery expects { results: array } but the current mcp-memory/mcp-server runtime returns a plain array",
+      "evidence": "versions/v1/tools/output/index.json line 11-23: 'core.memoryQuery' requires 'results' field of type array. mcp-memory/src/index.js queryMemory() returns results.map(...) — a plain array. mcp-server feature/mcp-protocol-integration memoryAdapter.js also returns results.map(...) directly.",
+      "impact": "validateToolOutput('core.memoryQuery', plainArray) returns ok:false. Any tool output validation applied after memory query will fail until runtime is updated.",
+      "suggested_fix": "When adding memoryQuery to mcp-server, wrap the return: return { results: await memoryQuery(params) }. Update mcp-memory exports accordingly."
+    },
+    {
+      "id": "validate-unknown-tools",
+      "severity": "medium",
+      "description": "validateToolInput returns ok:false for the 18 tools in mcp-server TOOL_REGISTRY that have no protocol schema. If validation is applied globally at dispatch, all calls to uncovered tools will be rejected.",
+      "evidence": "mcp-server/tools/index.js TOOL_REGISTRY has 25 tools. versions/v1/tools/input/index.json covers only 10. Calling validateToolInput('core.debugState', {...}) returns {ok:false, errors:[{message:'Unknown tool: core.debugState'}]}.",
+      "impact": "Wholesale validation at dispatch will break 18 tools immediately. Selective validation (only for known tools) is required during the transition period.",
+      "suggested_fix": "In mcp-server rpc.js, apply validation only when getToolInputSchema(method) returns non-null. Skip validation for uncovered tools until schemas are added."
+    },
+    {
+      "id": "bridge-validator-api-mismatch",
+      "severity": "medium",
+      "description": "mcp-bridge's local validateRecipe throws on failure; the protocol's validateRecipe returns {ok, errors}. Replacing the local validator without updating call sites will silently swallow validation errors.",
+      "evidence": "mcp-bridge/src/agent/recipes/validator.js: throws Error('Invalid recipe: ...') on failure. src/validator.js validateRecipe(): returns makeResult(valid, errors) — never throws. Any call site using try/catch will no longer catch recipe errors.",
+      "impact": "Invalid recipes may be silently accepted after the swap if call sites are not updated.",
+      "suggested_fix": "Update every call site in mcp-bridge that calls validateRecipe to check result.ok and result.errors instead of wrapping in try/catch."
+    },
+    {
+      "id": "idea-dir-tracked",
+      "severity": "low",
+      "description": ".idea/workspace.xml is tracked by git despite .gitignore listing .idea/",
+      "evidence": "git status output shows 'M .idea/workspace.xml'. .gitignore has '.idea/' entry. Already-tracked files are not affected by .gitignore rules.",
+      "impact": "IDE state pollutes version history on every workspace change.",
+      "suggested_fix": "Run 'git rm -r --cached .idea/' and commit the removal."
+    },
+    {
+      "id": "snapshot-memory-field-optional",
+      "severity": "low",
+      "description": "The snapshot schema makes the 'memory' field optional to match current runtime, but the original protocol design intended it as required. This is a conscious compatibility tradeoff.",
+      "evidence": "versions/v1/context/snapshot.json: 'memory' is listed in properties but not in 'required'. mcp-memory/src/memory/protocolContext.js toProtocolSnapshot() does not emit a memory field.",
+      "impact": "Snapshot blocks exchanged without memory metadata cannot be used for cross-component memory reconciliation. Acceptable at Phase B-lite but should be resolved before Phase C.",
+      "suggested_fix": "When mcp-memory gains snapshot export capability, update toProtocolSnapshot to include the memory field and tighten the snapshot schema to require it."
+    }
+  ],
+  "recommended_next_actions": [
+    {
+      "priority": 1,
+      "action": "Wire mcp-server as first integration target",
+      "detail": "Add 'mcp-protocol': 'file:../mcp-protocol' to mcp-server/package.json. In src/server/rpc.js, import getToolInputSchema and validateToolInput. Apply selective validation: if getToolInputSchema(method) is non-null, run validateToolInput and return INVALID_PARAMS error on failure. This adds enforcement for the 10 covered tools without breaking the 18 uncovered ones. Separately merge memoryAdapter.js from feature/mcp-protocol-integration and update its memoryQuery return to wrap as { results: array }."
+    },
+    {
+      "priority": 2,
+      "action": "Wire mcp-bridge recipe validation",
+      "detail": "Add 'mcp-protocol': 'file:../mcp-protocol' to mcp-bridge/package.json. Update src/agent/recipes/loader.js to use validateRecipe from mcp-protocol. Update every call site to use result.ok instead of try/catch. Optionally import validateContextBlock for validating context blocks arriving from mcp-server."
+    },
+    {
+      "priority": 3,
+      "action": "Wire mcp-memory context block validation",
+      "detail": "Add 'mcp-protocol': 'file:../mcp-protocol' to mcp-memory/package.json. Import validateContextBlock in src/memory/protocolContext.js. Add post-construction assertions to each toProtocol* function. This turns the manual shape construction into a verified contract."
+    },
+    {
+      "priority": 4,
+      "action": "Add tool schemas for 18 uncovered mcp-server tools",
+      "detail": "For each tool in mcp-server/tools/index.js TOOL_REGISTRY that lacks a protocol schema, add an entry to versions/v1/tools/input/index.json and output/index.json. Use the .io.js or tool handler files in mcp-server/tools/core/ as the source of truth for param shapes. Priority order: core.projectStatus, core.snapshotServer, core.getLastScan, core.setLastContext, core.dbQuery, then etno.* and factura.*."
+    },
+    {
+      "priority": 5,
+      "action": "Untrack .idea/ from git and write changelog.md",
+      "detail": "Run 'git rm -r --cached .idea/' and commit. Write changelog.md with the v1 freeze entry listing published tool schemas, error codes, context types, and the Phase B-lite date. These two steps are low risk and resolve two known gaps."
+    }
+  ],
+  "questions_for_next_discussion": [
+    "Should validateToolInput in mcp-server reject or pass-through tools without a protocol schema? Selective (skip unknown) is safest for the initial rollout.",
+    "Should mcp-bridge replace the local validateRecipe immediately or run both (protocol + local) in parallel during a transition period to catch regressions?",
+    "Should core.memoryQuery and core.memoryIngest be added to mcp-server TOOL_REGISTRY on main before or after the mcp-protocol dependency is added?",
+    "Should the snapshot schema 'memory' field be made required now (causing mcp-memory toProtocolSnapshot to fail validation) or stay optional until mcp-memory gains snapshot export capability?",
+    "Should etno.* and factura.* tools get protocol schemas, or are they out-of-scope for the shared protocol?",
+    "Is the loadSchema() async API intentional or should it be changed to sync (loadSchemaSync) to match the underlying implementation?"
+  ]
+}

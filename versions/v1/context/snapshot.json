@@ -1,24 +1,57 @@
 {
-  "type": "mcp.context.snapshot",
-  "version": "v1",
-  "description": "Immutable snapshot of MCP system state at a specific time.",
-  "schema": {
-    "type": "object",
-    "required": ["timestamp", "tools", "state"],
-    "properties": {
-      "timestamp": {
-        "type": "string",
-        "format": "date-time"
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/context/snapshot",
+  "title": "MCP Context Snapshot (v1)",
+  "description": "Immutable snapshot of MCP system state at a specific point in time.",
+  "type": "object",
+  "required": ["type", "version", "timestamp", "tools", "state"],
+  "properties": {
+    "type": {
+      "const": "mcp.context.snapshot",
+      "description": "Discriminator identifying this as a snapshot context block."
+    },
+    "version": {
+      "const": "v1",
+      "description": "Protocol schema version for this context block type."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp when the snapshot was taken."
+    },
+    "tools": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "List of registered tool identifiers at snapshot time."
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Serialized MCP runtime state."
+    },
+    "memory": {
+      "type": "object",
+      "description": "Optional frozen memory engine descriptor.",
+      "properties": {
+        "engine": {
+          "type": "string",
+          "description": "Memory engine implementation (e.g., lancedb)."
+        },
+        "schemaVersion": {
+          "type": "string",
+          "description": "Immutable memory schema version."
+        },
+        "checksum": {
+          "type": "string",
+          "description": "SHA-256 checksum of exported memory snapshot."
+        },
+        "exportPath": {
+          "type": "string",
+          "description": "Filesystem path to exported memory snapshot bundle."
+        }
       },
-      "tools": {
-        "type": "array",
-        "items": { "type": "string" },
-        "description": "List of registered tool identifiers at snapshot time."
-      },
-      "state": {
-        "type": "object",
-        "description": "Serialized MCP runtime state."
-      }
+      "additionalProperties": true
     }
-  }
+  },
+  "additionalProperties": true
 }

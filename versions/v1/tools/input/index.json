@@ -1,6 +1,8 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/tools/input",
   "title": "MCP Tool Input Schemas (v1)",
+  "description": "Input parameter schemas for all protocol-defined MCP tools.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -14,7 +16,7 @@
           "description": "Natural language query for semantic memory search."
         },
         "topK": {
-          "type": "number",
+          "type": "integer",
           "minimum": 1,
           "description": "Maximum number of memory results to return."
         }
@@ -35,7 +37,116 @@
         },
         "metadata": {
           "type": "object",
+          "additionalProperties": true,
           "description": "Arbitrary metadata associated with the memory block."
+        }
+      }
+    },
+    "core.readFile": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Absolute or relative filesystem path to read."
+        }
+      }
+    },
+    "core.writeFile": {
+      "type": "object",
+      "required": ["path", "content"],
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Absolute or relative filesystem path to write."
+        },
+        "content": {
+          "type": "string",
+          "description": "String content to write to the file."
+        }
+      }
+    },
+    "core.listDir": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Directory path to list."
+        }
+      }
+    },
+    "core.analyzeFile": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Path to the file to analyze."
+        },
+        "task": {
+          "type": "string",
+          "description": "Optional analysis task identifier."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "Optional prompt to guide LLM analysis."
+        }
+      }
+    },
+    "core.llmComplete": {
+      "type": "object",
+      "required": ["prompt"],
+      "additionalProperties": true,
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "description": "User prompt to send to the language model."
+        },
+        "systemPrompt": {
+          "type": "string",
+          "description": "Optional system instruction prepended to the conversation."
+        },
+        "model": {
+          "type": "string",
+          "description": "Optional model identifier override."
+        },
+        "response_format": {
+          "description": "Optional response format specifier (e.g. json_object)."
+        }
+      }
+    },
+    "core.ping": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {}
+    },
+    "core.getTime": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {}
+    },
+    "core.runCommand": {
+      "type": "object",
+      "required": ["command"],
+      "additionalProperties": true,
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Shell command to execute."
+        },
+        "args": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional argument list."
+        },
+        "cwd": {
+          "type": "string",
+          "description": "Optional working directory for command execution."
         }
       }
     }

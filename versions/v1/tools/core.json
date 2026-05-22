@@ -1,80 +1,85 @@
 {
-  "protocol": "MCP-Tool-Contract",
-  "version": "v1",
-  "description": "Canonical schema for all tools exposed by MCP-Server.",
-  "tool": {
-    "type": "object",
-    "required": ["name", "version", "visibility", "description", "params", "result"],
-    "properties": {
-      "name": {
-        "type": "string",
-        "description": "Unique tool identifier, e.g. core.projectStatus"
-      },
-      "version": {
-        "type": "string",
-        "description": "Semantic version of the tool contract."
-      },
-      "visibility": {
-        "type": "string",
-        "enum": ["public", "internal", "experimental"],
-        "description": "Controls whether the tool is callable by agents."
-      },
-      "description": {
-        "type": "string",
-        "description": "Human-readable purpose of the tool."
-      },
-      "params": {
-        "type": "object",
-        "description": "JSON Schema describing tool input parameters."
-      },
-      "result": {
-        "type": "object",
-        "description": "JSON Schema describing tool output."
-      },
-      "errors": {
-        "type": "array",
-        "items": {
-          "$ref": "#/errorRef"
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/tools/core",
+  "title": "MCP Tool Contract Shape (v1)",
+  "description": "Canonical schema shape for tools exposed by MCP-Server. This document defines what a tool contract looks like, not the tool registry itself.",
+  "$defs": {
+    "errorRef": {
+      "type": "object",
+      "required": ["code"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable string error code, aligned with errors/errors.json registry."
         },
-        "description": "List of possible tool-level errors."
+        "name": {
+          "type": "string",
+          "description": "Symbolic error name."
+        }
       },
-      "sideEffects": {
-        "type": "boolean",
-        "description": "Whether tool mutates server state or external systems."
-      },
-      "idempotent": {
-        "type": "boolean",
-        "description": "Whether repeated calls with same params are safe."
-      },
-      "timeoutMs": {
-        "type": "integer",
-        "description": "Expected execution timeout in milliseconds."
-      }
-    }
-  },
-  "toolRegistry": {
-    "type": "array",
-    "items": {
-      "$ref": "#/tool"
+      "additionalProperties": true
     },
-    "description": "Complete frozen public tool surface for a given protocol version."
-  },
-  "errorRef": {
-    "type": "object",
-    "required": ["code", "name"],
-    "properties": {
-      "code": {
-        "type": "integer",
-        "description": "Stable error code, aligned with errors/errors.json."
+    "tool": {
+      "type": "object",
+      "required": ["name", "version", "visibility", "description", "params", "result"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Unique tool identifier using dot notation, e.g. core.readFile"
+        },
+        "version": {
+          "type": "string",
+          "description": "Semantic version of the tool contract."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public", "internal", "experimental"],
+          "description": "Controls whether the tool is callable by external agents."
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable purpose of the tool."
+        },
+        "params": {
+          "type": "object",
+          "description": "JSON Schema describing tool input parameters."
+        },
+        "result": {
+          "type": "object",
+          "description": "JSON Schema describing tool output."
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/errorRef"
+          },
+          "description": "List of possible tool-level errors."
+        },
+        "sideEffects": {
+          "type": "boolean",
+          "description": "Whether tool mutates server state or external systems."
+        },
+        "idempotent": {
+          "type": "boolean",
+          "description": "Whether repeated calls with same params are safe."
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "description": "Expected execution timeout in milliseconds."
+        }
       },
-      "name": {
-        "type": "string",
-        "description": "Symbolic error name."
-      }
+      "additionalProperties": true
+    },
+    "toolRegistry": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tool"
+      },
+      "description": "Complete frozen public tool surface for a given protocol version."
     }
   },
   "semantics": {
-    "naming": "Tool names are globally unique and immutable once published.",
+    "naming": "Tool names use dot notation: namespace.camelCase. Names are globally unique and immutable once published.",
     "versioning": "Breaking changes require a new major version.",
     "visibility": "Only tools with visibility=public are callable by external agents.",
     "registry": "The tool registry is the single source of truth for callable capabilities."

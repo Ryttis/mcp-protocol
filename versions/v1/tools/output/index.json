@@ -1,20 +1,30 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/tools/output",
   "title": "MCP Tool Output Schemas (v1)",
+  "description": "Output schemas for all protocol-defined MCP tools.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "core.memoryQuery": {
-      "type": "array",
-      "description": "List of memory context blocks returned by semantic search.",
-      "items": {
-        "$ref": "mcp://protocol/v1/context/memory"
+      "type": "object",
+      "required": ["results"],
+      "additionalProperties": true,
+      "properties": {
+        "results": {
+          "type": "array",
+          "description": "List of memory context blocks returned by semantic search.",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
       }
     },
     "core.memoryIngest": {
       "type": "object",
-      "required": ["ok", "id"],
-      "additionalProperties": false,
+      "required": ["ok"],
+      "additionalProperties": true,
       "properties": {
         "ok": {
           "type": "boolean",
@@ -24,6 +34,95 @@
           "type": ["string", "null"],
           "description": "Identifier of the ingested memory block."
         }
+      }
+    },
+    "core.readFile": {
+      "type": "object",
+      "required": ["content"],
+      "additionalProperties": true,
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "Raw string content of the file."
+        }
+      }
+    },
+    "core.writeFile": {
+      "type": "object",
+      "required": ["ok"],
+      "additionalProperties": true,
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "description": "Whether the write succeeded."
+        }
+      }
+    },
+    "core.listDir": {
+      "type": "object",
+      "required": ["entries"],
+      "additionalProperties": true,
+      "properties": {
+        "entries": {
+          "type": "array",
+          "description": "Directory entries.",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "core.analyzeFile": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "analysis": {
+          "type": "string"
+        },
+        "result": {}
+      }
+    },
+    "core.llmComplete": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": true,
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "Generated text response from the language model."
+        }
+      }
+    },
+    "core.ping": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "ok": { "type": "boolean" },
+        "pong": { "type": "boolean" },
+        "message": { "type": "string" }
+      }
+    },
+    "core.getTime": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "now": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "time": { "type": "string" }
+      }
+    },
+    "core.runCommand": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "stdout": { "type": "string" },
+        "stderr": { "type": "string" },
+        "code": { "type": "integer" },
+        "ok": { "type": "boolean" }
       }
     }
   }

@@ -1,105 +1,163 @@
 # MCP-Protocol
 
-## Constitutional Layer of the MCP Ecosystem
+## Constitutional Contract Layer — Phase B-lite
 
-MCP-Protocol is the authoritative contract, schema, and governance layer for the entire Model Context Platform (MCP).
+`mcp-protocol` is the shared schema and validation package for the local MCP ecosystem.
+It is the single source of truth for:
 
-It defines the *law* that all MCP components must obey:
+- JSON-RPC 2.0 message shapes
+- Tool input and output schemas (`core.readFile`, `core.memoryQuery`, etc.)
+- Context block schemas (`mcp.context.memory`, `mcp.context.snapshot`, `mcp.context.workspace`)
+- Error codes and error taxonomy
+- Capability negotiation contracts
+- Recipe pipeline and step schemas
+- Governance and compatibility rules
 
-- Tool interfaces and versioning
-- Recipe and execution grammar
-- Context block types
-- Error taxonomy
-- Capability negotiation
-- Compatibility and evolution rules
-
-MCP-Protocol is not an implementation detail.
-It is the constitutional foundation of a distributed cognitive system.
-
----
-
-## Position in Architecture
-
-MCP is a distributed system composed of:
-
-- mcp-server   — Tool kernel and RPC runtime
-- mcp-bridge   — Agent execution and orchestration layer
-- mcp-memory   — Semantic and stateful memory substrate
-- mcp-ui       — Human interface and observability (future)
-- mcp-protocol — Constitutional law and schema authority (this project)
-
-All components must conform to MCP-Protocol.
-Only the protocol defines what is valid, compatible, and executable.
+All components — `mcp-server`, `mcp-bridge`, `mcp-memory` — should import from this package
+rather than maintaining their own copies of these contracts.
 
 ---
 
-## Design Principles
+## Installation (sibling repos)
 
-1. Protocol is law, not code.
-2. Contracts are versioned and immutable once published.
-3. Compatibility is explicit and machine-verifiable.
-4. Evolution is additive, never silent.
-5. Validation precedes execution.
-6. Meaning is centralized, execution is distributed.
+Add as a local file dependency:
 
----
+```json
+"mcp-protocol": "file:../mcp-protocol"
+```
 
-## Versioning Model
-
-Protocol is versioned under:
-
-versions/vN/
-
-
-Each version contains:
-
-- RPC framing extensions
-- Tool schemas
-- Recipe grammar
-- Context block definitions
-- Error model
-- Capability negotiation rules
-
-Versions are immutable once released.
+Then run `npm install`.
 
 ---
 
-## Governance
+## Usage
 
-The `governance/` directory defines:
+```js
+import {
+    validateToolInput,
+    validateToolOutput,
+    validateJsonRpcMessage,
+    validateContextBlock,
+    validateRecipe,
+    validateWithSchema,
+    getToolInputSchema,
+    getToolOutputSchema,
+    loadSchema,
+    PROTOCOL_VERSION,
+    paths,
+} from "mcp-protocol";
 
-- Validation rules
-- Compatibility policies
-- Breaking-change detection
-- Evolution procedures
+// Validate a tool call before dispatching
+const { ok, errors } = validateToolInput("core.memoryQuery", { query: "recent changes" });
+if (!ok) console.error(errors);
 
-This layer acts as the constitutional court of the MCP ecosystem.
+// Validate a JSON-RPC message at the transport boundary
+const msg = { jsonrpc: "2.0", method: "core.ping", id: 1, params: {} };
+const result = validateJsonRpcMessage(msg);
+
+// Validate a context block received from mcp-memory
+const block = { type: "mcp.context.memory", version: "v1", content: "..." };
+const { ok: blockOk } = validateContextBlock(block);
+
+// Validate an agent recipe before execution
+const recipe = { name: "scan", steps: [{ type: "scan-project" }] };
+const { ok: recipeOk } = validateRecipe(recipe);
+```
+
+All validators return:
+```js
+{ ok: true,  errors: [] }
+{ ok: false, errors: [{ path, message, params }] }
+```
 
 ---
 
-## Future: Protocol as a Service
+## Covered Tool Contracts
 
-This repository will evolve into a running service that provides:
-
-- Schema registry
-- Contract validation API
-- Capability negotiation
-- Version compatibility resolution
-- Admission control for tools and agents
-
-Planned role in Kubernetes-based architecture:
-
-- mcp-protocol = Admission Controller + Schema Authority
-- mcp-server   = API Server
-- mcp-bridge   = Scheduler / Workflow Engine
-- mcp-memory   = Stateful Knowledge Plane
+| Tool | Input | Output |
+|------|-------|--------|
+| core.memoryQuery | query, topK? | { results: array } |
+| core.memoryIngest | text, id?, metadata? | { ok, id? } |
+| core.readFile | path | { content } |
+| core.writeFile | path, content | { ok } |
+| core.listDir | path | { entries } |
+| core.analyzeFile | path, task?, prompt? | { text?, analysis?, result? } |
+| core.llmComplete | prompt, systemPrompt?, model? | { text } |
+| core.ping | — | { ok?, pong?, message? } |
+| core.getTime | — | { now?, timestamp?, time? } |
+| core.runCommand | command, args?, cwd? | { stdout?, stderr?, code?, ok? } |
 
 ---
 
-## Status
+## Validator API
 
-Current phase: Specification and extraction of Protocol v1  
-Next phase: Runtime validation and negotiation service
+| Function | Description |
+|----------|-------------|
+| `validateToolInput(toolName, payload)` | Validates tool input params against the protocol schema |
+| `validateToolOutput(toolName, payload)` | Validates tool output against the protocol schema |
+| `validateJsonRpcMessage(payload)` | Validates a JSON-RPC 2.0 message (request/response/notification/batch) |
+| `validateContextBlock(payload)` | Validates a context block by type (memory/snapshot/workspace) |
+| `validateRecipe(payload)` | Validates an agent recipe pipeline |
+| `validateWithSchema(schema, payload)` | Validates an arbitrary payload against any JSON Schema object |
+| `getToolInputSchema(toolName)` | Returns the raw input JSON Schema for a tool |
+| `getToolOutputSchema(toolName)` | Returns the raw output JSON Schema for a tool |
+| `loadSchema(key)` | Loads a schema by key name or file path |
 
-This repository defines the law by which all MCP components will operate.
+---
 
+## Repository Layout
+
+```
+versions/v1/
+  rpc/rpc.json              — JSON-RPC 2.0 message contract
+  errors/errors.json        — Error taxonomy + code registry
+  tools/core.json           — Tool contract shape definition
+  tools/input/index.json    — Tool input schemas
+  tools/output/index.json   — Tool output schemas
+  context/memory.json       — mcp.context.memory block schema
+  context/snapshot.json     — mcp.context.snapshot block schema
+  context/workspace.json    — mcp.context.workspace block schema
+  capabilities/capabilities.json — Component capability schema
+  negotiation/negotiation.json   — Handshake / negotiation schema
+  recipes/pipeline.json     — Agent recipe pipeline schema
+  recipes/step.json         — Agent recipe step schema
+governance/
+  rules.json                — Governance rules
+  compatibility.json        — Breaking vs additive change policy
+  evolution.md              — Release and enforcement process
+src/
+  validator.js              — AJV-backed validation helpers
+index.js                    — Package entry point
+test/
+  schemas.test.js           — JSON parse + structure tests
+  validator.test.js         — Validator API tests
+```
+
+---
+
+## Protocol Version
+
+```js
+import { PROTOCOL_VERSION } from "mcp-protocol";
+// "v1"
+```
+
+---
+
+## Current Phase
+
+**Phase B-lite** — Schemas are complete and valid. AJV-backed validators are ready.
+Sibling repos can add this as a local dependency and call validation at tool dispatch and context boundaries.
+
+**Next**: Add protocol schemas for remaining mcp-server tools (etno.*, factura.*, core.snapshotServer, etc.) and wire validation into mcp-server dispatch boundary.
+
+---
+
+## Architecture Position
+
+```
+mcp-server   — Tool kernel and RPC runtime       → imports mcp-protocol
+mcp-bridge   — Agent execution and orchestration → imports mcp-protocol
+mcp-memory   — Semantic vector store             → imports mcp-protocol
+mcp-protocol — Schema authority (this package)
+```

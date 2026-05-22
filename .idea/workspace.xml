@@ -4,14 +4,32 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="4080fe2e-cc23-43f9-a9a2-c5e21a035821" name="Changes" comment="" />
+    <list default="true" id="4080fe2e-cc23-43f9-a9a2-c5e21a035821" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.js" beforeDir="false" afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/capabilities/capabilities.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/capabilities/capabilities.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/context/memory.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/context/memory.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/context/snapshot.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/context/snapshot.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/context/workspace.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/context/workspace.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/errors/errors.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/errors/errors.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/negotiation/negotiation.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/negotiation/negotiation.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/recipes/pipeline.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/recipes/pipeline.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/recipes/step.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/recipes/step.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/rpc/rpc.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/rpc/rpc.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/tools/core.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/tools/core.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/tools/input/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/tools/input/index.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/versions/v1/tools/output/index.json" beforeDir="false" afterPath="$PROJECT_DIR$/versions/v1/tools/output/index.json" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="2" />
+    <option name="cachedIndexableFilesCount" value="26" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -20,6 +38,9 @@
         <option value="JavaScript File" />
       </list>
     </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -41,8 +62,10 @@
     &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
     &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
     &quot;last_opened_file_path&quot;: &quot;/Users/Ryttis/mcp-protocol&quot;,
@@ -56,6 +79,9 @@
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
+  <component name="RecapUselessUpdatesCounter">
+    <option name="suspendCountdown" value="1" />
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -70,7 +96,11 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1769248023945</updated>
-      <workItem from="1769248025238" duration="3229000" />
+      <workItem from="1769248025238" duration="7322000" />
+      <workItem from="1769295218223" duration="977000" />
+      <workItem from="1769423324410" duration="628000" />
+      <workItem from="1769525377394" duration="2766000" />
+      <workItem from="1777487209055" duration="1119000" />
     </task>
     <servers />
   </component>

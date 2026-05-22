@@ -1,0 +1,441 @@
+{
+  "scan": {
+    "root": ".",
+    "count": 20,
+    "timestamp": "2026-01-24T20:32:43.946Z",
+    "gitignore": {
+      "applied": true,
+      "rules": 0
+    },
+    "files": [
+      {
+        "path": "/Users/Ryttis/mcp-protocol/README.md",
+        "relativePath": "README.md",
+        "size": 2475,
+        "extension": "md",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 106,
+        "hash": "4496e32f6330c0e7b74babf64449d0e105f44c77",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/changelog.md",
+        "relativePath": "changelog.md",
+        "size": 0,
+        "extension": "md",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 1,
+        "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/index.js",
+        "relativePath": "index.js",
+        "size": 786,
+        "extension": "js",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 20,
+        "hash": "747472c38b7114550716dc76dfe0d7370a0cfde4",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/package.json",
+        "relativePath": "package.json",
+        "size": 496,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 24,
+        "hash": "d74b3f1a1d23c99777eef1e8c91d5c78fdaf3890",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/future/protocol-service.md",
+        "relativePath": "future/protocol-service.md",
+        "size": 0,
+        "extension": "md",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 1,
+        "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/governance/compatibility.json",
+        "relativePath": "governance/compatibility.json",
+        "size": 1492,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 40,
+        "hash": "14ff1926be7b99a4b1b967eab9447f2846478782",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/governance/evolution.md",
+        "relativePath": "governance/evolution.md",
+        "size": 1666,
+        "extension": "md",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 59,
+        "hash": "cf3f007d13c07de0067ef6ba1ea16ab3b383f15f",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/governance/rules.json",
+        "relativePath": "governance/rules.json",
+        "size": 1607,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 37,
+        "hash": "7b310bd2f374c3f5fc22e04a1607ffea7c3a301a",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/capabilities/capabilities.json",
+        "relativePath": "versions/v1/capabilities/capabilities.json",
+        "size": 1748,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 52,
+        "hash": "2269b6c9c063abf3efbcb057437a3bbd26956615",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/context/memory.json",
+        "relativePath": "versions/v1/context/memory.json",
+        "size": 564,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 31,
+        "hash": "a96e16af93049e2cef04411d5d64d40d59e15f51",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/context/snapshot.json",
+        "relativePath": "versions/v1/context/snapshot.json",
+        "size": 612,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 25,
+        "hash": "7a3e7b9aac6dc522a02495d879897f1dfc4de3dc",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/context/workspace.json",
+        "relativePath": "versions/v1/context/workspace.json",
+        "size": 733,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 29,
+        "hash": "42de2de32431c8cc3cac2e65aca4a414e88bfd22",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/errors/errors.json",
+        "relativePath": "versions/v1/errors/errors.json",
+        "size": 1931,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 64,
+        "hash": "e47006faa9409d2255e4f5e2f22dfbffe4132a03",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/negotiation/negotiation.json",
+        "relativePath": "versions/v1/negotiation/negotiation.json",
+        "size": 1390,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 39,
+        "hash": "b8f565c5137ce3ea93026542f4493bd21877446b",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/recipes/pipeline.json",
+        "relativePath": "versions/v1/recipes/pipeline.json",
+        "size": 0,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 1,
+        "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/recipes/step.json",
+        "relativePath": "versions/v1/recipes/step.json",
+        "size": 0,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 1,
+        "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/rpc/rpc.json",
+        "relativePath": "versions/v1/rpc/rpc.json",
+        "size": 2616,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 109,
+        "hash": "bbb12cae1bd7ffa2763e925f976226dad6e77451",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/tools/core.json",
+        "relativePath": "versions/v1/tools/core.json",
+        "size": 2493,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 83,
+        "hash": "48a5e5fe1a4ecfe92fd784f0d51ae84b2a291cc3",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/tools/input/index.json",
+        "relativePath": "versions/v1/tools/input/index.json",
+        "size": 1190,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 44,
+        "hash": "a5f87597d56d9c5e446b4846c5758dde0abfb521",
+        "skipped": false
+      },
+      {
+        "path": "/Users/Ryttis/mcp-protocol/versions/v1/tools/output/index.json",
+        "relativePath": "versions/v1/tools/output/index.json",
+        "size": 808,
+        "extension": "json",
+        "type": "text",
+        "isBinary": false,
+        "lineCount": 31,
+        "hash": "75abc1d0388dfa399b647f579593875c0c7e615f",
+        "skipped": false
+      }
+    ]
+  },
+  "structure": {
+    "files": {
+      "README.md": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "changelog.md": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "index.js": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "package.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "future/protocol-service.md": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "governance/compatibility.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "governance/evolution.md": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "governance/rules.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/capabilities/capabilities.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/context/memory.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/context/snapshot.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/context/workspace.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/errors/errors.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/negotiation/negotiation.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/recipes/pipeline.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/recipes/step.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/rpc/rpc.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/tools/core.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/tools/input/index.json": {
+        "role": "other",
+        "isEntryPoint": false
+      },
+      "versions/v1/tools/output/index.json": {
+        "role": "other",
+        "isEntryPoint": false
+      }
+    },
+    "modules": {}
+  },
+  "semantic": {
+    "files": {
+      "README.md": {
+        "semantic": []
+      },
+      "changelog.md": {
+        "semantic": []
+      },
+      "index.js": {
+        "semantic": []
+      },
+      "package.json": {
+        "semantic": []
+      },
+      "future/protocol-service.md": {
+        "semantic": []
+      },
+      "governance/compatibility.json": {
+        "semantic": []
+      },
+      "governance/evolution.md": {
+        "semantic": []
+      },
+      "governance/rules.json": {
+        "semantic": []
+      },
+      "versions/v1/capabilities/capabilities.json": {
+        "semantic": []
+      },
+      "versions/v1/context/memory.json": {
+        "semantic": []
+      },
+      "versions/v1/context/snapshot.json": {
+        "semantic": []
+      },
+      "versions/v1/context/workspace.json": {
+        "semantic": []
+      },
+      "versions/v1/errors/errors.json": {
+        "semantic": []
+      },
+      "versions/v1/negotiation/negotiation.json": {
+        "semantic": []
+      },
+      "versions/v1/recipes/pipeline.json": {
+        "semantic": []
+      },
+      "versions/v1/recipes/step.json": {
+        "semantic": []
+      },
+      "versions/v1/rpc/rpc.json": {
+        "semantic": []
+      },
+      "versions/v1/tools/core.json": {
+        "semantic": []
+      },
+      "versions/v1/tools/input/index.json": {
+        "semantic": []
+      },
+      "versions/v1/tools/output/index.json": {
+        "semantic": []
+      }
+    },
+    "folders": {
+      "src/agent/engine": {
+        "meaning": "execution-core"
+      },
+      "src/agent/steps": {
+        "meaning": "capabilities"
+      },
+      "src/agent/recipes": {
+        "meaning": "dsl-runtime"
+      },
+      "src/bridge": {
+        "meaning": "integration"
+      },
+      "blueprint": {
+        "meaning": "design-space"
+      },
+      "headers": {
+        "meaning": "output"
+      }
+    },
+    "project": {
+      "type": "local-agent-runtime",
+      "characteristics": [
+        "dsl-driven",
+        "pipeline-executor",
+        "local-first"
+      ]
+    }
+  },
+  "behavior": {
+    "files": {},
+    "summary": {
+      "fsRead": 0,
+      "fsWrite": 0,
+      "stateMutate": 0,
+      "networkCall": 0,
+      "pure": 20
+    }
+  },
+  "intent": {
+    "project": {
+      "primaryIntent": "local agent execution framework",
+      "secondaryIntents": [
+        "project inspection",
+        "deterministic analysis",
+        "kernel-assisted orchestration"
+      ],
+      "nonGoals": [
+        "web application",
+        "long-running daemon"
+      ]
+    },
+    "folders": {
+      "src/agent": "runtime execution core",
+      "src/bridge": "integration and orchestration",
+      "src/agent/recipes": "execution DSL",
+      "blueprint": "design and planning space",
+      "headers": "generated project snapshots"
+    }
+  }
+}

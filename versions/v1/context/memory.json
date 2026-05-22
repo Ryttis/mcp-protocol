@@ -1,29 +1,39 @@
 {
-  "$id": "mcp://protocol/v1/context/memory",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/context/memory",
+  "title": "MCP Context Memory Block (v1)",
+  "description": "A single semantic memory chunk returned by mcp-memory.",
   "type": "object",
   "required": ["type", "version", "content"],
   "properties": {
     "type": {
-      "const": "mcp.context.memory"
+      "const": "mcp.context.memory",
+      "description": "Discriminator identifying this as a memory context block."
     },
     "version": {
-      "const": "v1"
+      "const": "v1",
+      "description": "Protocol schema version for this context block type."
     },
     "id": {
-      "type": ["string", "null"]
+      "type": ["string", "null"],
+      "description": "Unique identifier of the memory block."
     },
     "source": {
-      "type": ["string", "null"]
+      "type": ["string", "null"],
+      "description": "Origin label of the memory block (file path, tool name, etc.)."
     },
     "score": {
-      "type": ["number", "null"]
+      "type": ["number", "null"],
+      "description": "Similarity score from the vector search (lower = more similar for distance metrics)."
     },
     "content": {
-      "type": "string"
+      "type": "string",
+      "description": "The text content of this memory block."
     },
     "metadata": {
       "type": "object",
-      "additionalProperties": true
+      "additionalProperties": true,
+      "description": "Arbitrary metadata associated with the memory block."
     }
   },
   "additionalProperties": false

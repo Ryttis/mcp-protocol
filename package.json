@@ -18,6 +18,10 @@
     "./governance/*": "./governance/*"
   },
   "scripts": {
-    "test": "echo \"No tests yet - protocol schemas only\""
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
   }
 }

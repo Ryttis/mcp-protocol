@@ -1,103 +1,120 @@
 {
-  "protocol": "MCP-JSON-RPC",
-  "version": "2.0",
-  "description": "Formal JSON-RPC contract for all MCP inter-service communication.",
-  "request": {
-    "type": "object",
-    "required": ["jsonrpc", "method", "id"],
-    "properties": {
-      "jsonrpc": {
-        "type": "string",
-        "const": "2.0"
-      },
-      "method": {
-        "type": "string",
-        "description": "Fully qualified tool or control method name."
-      },
-      "params": {
-        "type": "object",
-        "description": "Method parameters, tool-specific."
-      },
-      "id": {
-        "oneOf": [
-          { "type": "string" },
-          { "type": "number" }
-        ],
-        "description": "Request identifier for response correlation."
-      }
-    }
-  },
-  "response": {
-    "type": "object",
-    "required": ["jsonrpc", "id"],
-    "properties": {
-      "jsonrpc": {
-        "type": "string",
-        "const": "2.0"
-      },
-      "result": {
-        "type": "object",
-        "description": "Successful method result payload."
-      },
-      "error": {
-        "$ref": "#/error"
-      },
-      "id": {
-        "oneOf": [
-          { "type": "string" },
-          { "type": "number" }
-        ]
-      }
-    },
-    "oneOf": [
-      { "required": ["result"] },
-      { "required": ["error"] }
-    ]
-  },
-  "notification": {
-    "type": "object",
-    "required": ["jsonrpc", "method"],
-    "properties": {
-      "jsonrpc": {
-        "type": "string",
-        "const": "2.0"
-      },
-      "method": {
-        "type": "string"
-      },
-      "params": {
-        "type": "object"
-      }
-    },
-    "description": "Fire-and-forget call with no response (id omitted)."
-  },
-  "error": {
-    "type": "object",
-    "required": ["code", "message"],
-    "properties": {
-      "code": {
-        "type": "integer",
-        "description": "Stable protocol or tool error code."
-      },
-      "message": {
-        "type": "string",
-        "description": "Human-readable error description."
-      },
-      "data": {
-        "type": "object",
-        "description": "Optional structured error context."
-      }
-    }
-  },
-  "batch": {
-    "type": "array",
-    "items": {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/rpc",
+  "title": "MCP JSON-RPC 2.0 Contract (v1)",
+  "description": "Formal JSON-RPC contract for all MCP inter-service communication. The top-level schema validates any valid JSON-RPC 2.0 message.",
+  "anyOf": [
+    { "$ref": "#/$defs/request" },
+    { "$ref": "#/$defs/response" },
+    { "$ref": "#/$defs/notification" },
+    { "$ref": "#/$defs/batch" }
+  ],
+  "$defs": {
+    "requestId": {
       "oneOf": [
-        { "$ref": "#/request" },
-        { "$ref": "#/notification" }
-      ]
+        { "type": "string" },
+        { "type": "number" }
+      ],
+      "description": "Request identifier for response correlation."
     },
-    "description": "Batch execution of multiple RPC calls."
+    "error": {
+      "type": "object",
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Stable string error code."
+        },
+        "message": {
+          "type": "string",
+          "description": "Human-readable error description."
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Optional structured error context."
+        }
+      },
+      "additionalProperties": true
+    },
+    "request": {
+      "type": "object",
+      "required": ["jsonrpc", "method", "id"],
+      "properties": {
+        "jsonrpc": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "method": {
+          "type": "string",
+          "description": "Fully qualified tool or control method name."
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Method parameters, tool-specific."
+        },
+        "id": {
+          "$ref": "#/$defs/requestId"
+        }
+      },
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "required": ["jsonrpc", "id"],
+      "properties": {
+        "jsonrpc": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "result": {
+          "description": "Successful method result payload."
+        },
+        "error": {
+          "$ref": "#/$defs/error"
+        },
+        "id": {
+          "$ref": "#/$defs/requestId"
+        }
+      },
+      "oneOf": [
+        { "required": ["result"] },
+        { "required": ["error"] }
+      ],
+      "additionalProperties": false
+    },
+    "notification": {
+      "type": "object",
+      "required": ["jsonrpc", "method"],
+      "not": { "required": ["id"] },
+      "properties": {
+        "jsonrpc": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "method": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false,
+      "description": "Fire-and-forget call with no response (id omitted)."
+    },
+    "batch": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "anyOf": [
+          { "$ref": "#/$defs/request" },
+          { "$ref": "#/$defs/notification" }
+        ]
+      },
+      "description": "Batch execution of multiple RPC calls."
+    }
   },
   "semantics": {
     "idempotency": "Requests with same id must not be re-executed.",

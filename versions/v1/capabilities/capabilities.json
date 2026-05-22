@@ -1,47 +1,52 @@
 {
-  "protocol": "MCP-Capabilities",
-  "version": "v1",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/capabilities",
+  "title": "MCP Capabilities (v1)",
   "description": "Describes the capabilities a component exposes for protocol negotiation.",
-  "component": {
-    "type": "object",
-    "required": ["name", "role", "protocolVersions", "tools", "contextTypes"],
-    "properties": {
-      "name": {
-        "type": "string",
-        "description": "Component identifier (e.g. mcp-server, mcp-bridge, mcp-memory)."
+  "$defs": {
+    "component": {
+      "type": "object",
+      "required": ["name", "role", "protocolVersions", "tools", "contextTypes"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Component identifier (e.g. mcp-server, mcp-bridge, mcp-memory)."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["server", "bridge", "memory", "ui", "protocol"],
+          "description": "Architectural role in MCP ecosystem."
+        },
+        "protocolVersions": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Supported MCP-Protocol versions."
+        },
+        "tools": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Tool identifiers exposed or consumable by this component."
+        },
+        "contextTypes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Context block types understood by this component."
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Optional feature flags (e.g. streaming, batching, parallelism)."
+        }
       },
-      "role": {
-        "type": "string",
-        "enum": ["server", "bridge", "memory", "ui", "protocol"],
-        "description": "Architectural role in MCP ecosystem."
-      },
-      "protocolVersions": {
-        "type": "array",
-        "items": { "type": "string" },
-        "description": "Supported MCP-Protocol versions."
-      },
-      "tools": {
-        "type": "array",
-        "items": { "type": "string" },
-        "description": "Tool identifiers exposed or consumable by this component."
-      },
-      "contextTypes": {
-        "type": "array",
-        "items": { "type": "string" },
-        "description": "Context block types understood by this component."
-      },
-      "features": {
-        "type": "object",
-        "description": "Optional feature flags (e.g. streaming, batching, parallelism)."
-      }
-    }
-  },
-  "registry": {
-    "type": "array",
-    "items": {
-      "$ref": "#/component"
+      "additionalProperties": true
     },
-    "description": "Declared capabilities of all participating MCP components."
+    "registry": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "description": "Declared capabilities of all participating MCP components."
+    }
   },
   "semantics": {
     "discovery": "Components publish capabilities before establishing operational links.",

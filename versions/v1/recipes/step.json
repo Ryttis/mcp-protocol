@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mcp-protocol/v1/recipes/step",
+  "title": "MCP Recipe Step (v1)",
+  "description": "Schema for a single step in an MCP agent recipe pipeline.",
+  "type": "object",
+  "required": ["type"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Optional step identifier for referencing outputs in subsequent steps."
+    },
+    "type": {
+      "type": "string",
+      "description": "Step type identifier matching a registered step handler (e.g. scan-project, analyzeStructure, writeFiles)."
+    },
+    "with": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Named input bindings passed to this step."
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Explicit parameter overrides for this step type."
+    },
+    "optional": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, failure of this step does not abort the pipeline."
+    },
+    "timeoutMs": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Step-level execution timeout in milliseconds."
+    },
+    "continueOnError": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, pipeline execution continues even if this step fails."
+    }
+  },
+  "additionalProperties": true
+}
